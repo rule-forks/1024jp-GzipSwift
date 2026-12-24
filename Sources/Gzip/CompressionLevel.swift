@@ -29,58 +29,50 @@
 //  THE SOFTWARE.
 //
 
-#if os(Linux)
-import zlibLinux
-#else
-import zlib
-#endif
+internal import IETF_RFC_1951
 
-/// Compression level whose rawValue is based on the zlib's constants.
 public struct CompressionLevel: RawRepresentable, Hashable, Sendable {
-    
-    /// Compression level in the range of `0` (no compression) to `9` (maximum compression).
+
     public var rawValue: Int32
-    
-    public static let noCompression = Self(Z_NO_COMPRESSION)
-    public static let bestSpeed = Self(Z_BEST_SPEED)
-    public static let bestCompression = Self(Z_BEST_COMPRESSION)
-    
-    /// The compression level chosen automatically by zlib.
-    ///
-    /// - Note: Although its raw value (`-1`) compares smaller than the other levels,
-    ///   this case represents an automatic selection rather than minimum compression.
-    public static let defaultCompression = Self(Z_DEFAULT_COMPRESSION)
-    
-    
-    /// Creates a compression level from a raw value.
-    ///
-    /// - Parameter rawValue: The compression level value passed to zlib.
+
     public init(rawValue: Int32) {
-        
+
         self.rawValue = rawValue
     }
-    
-    
-    /// Creates a compression level from a raw value.
-    ///
-    /// - Parameter rawValue: The compression level value passed to zlib.
+
     public init(_ rawValue: Int32) {
-        
+
         self.rawValue = rawValue
     }
 }
 
-
 extension CompressionLevel: Comparable {
-    
-    /// Returns a Boolean value that indicates whether the left-hand level is lower than the right-hand level.
-    ///
-    /// - Parameters:
-    ///   - lhs: A compression level.
-    ///   - rhs: Another compression level.
-    /// - Returns: `true` if the raw value of `lhs` is less than the raw value of `rhs`.
+
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        
+
         lhs.rawValue < rhs.rawValue
     }
+}
+
+extension CompressionLevel {
+
+    var effort: IETF.RFC.`1951`.Level? {
+
+        switch rawValue {
+        case 0: IETF.RFC.`1951`.Level.none
+        case 1...3: .fast
+        case -1, 4...6: .balanced
+        case 7...9: .best
+        default: nil
+        }
+    }
+}
+
+extension CompressionLevel {
+
+    public static let noCompression = Self(0)
+    public static let bestSpeed = Self(1)
+    public static let bestCompression = Self(9)
+
+    public static let defaultCompression = Self(-1)
 }

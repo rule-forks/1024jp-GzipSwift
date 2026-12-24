@@ -33,17 +33,13 @@
 //
 
 #if canImport(Foundation)
-public import protocol Foundation.LocalizedError
+    public import protocol Foundation.LocalizedError
 
-extension GzipError: LocalizedError {
-    
-    /// A localized message describing what error occurred.
-    ///
-    /// - Note: It returns the same value as `localizedDescription` so that the message is
-    ///         surfaced via `Error.localizedDescription` when Foundation is available.
-    public var errorDescription: String? {
-        
-        self.localizedDescription
+    extension GzipError: LocalizedError {
+
+        public var errorDescription: String? {
+
+            self.localizedDescription
+        }
     }
-}
 #endif
