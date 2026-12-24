@@ -50,6 +50,8 @@ import Testing
             (zlib, 9, "invalid window size"),
             (gzip + Data([1, 2, 3]), 47, "incorrect header check"),
             (Data([7]), -15, "invalid block type"),
+            (Data([0xFD, 0, 0]), -15, "invalid literal/lengths set"),
+            (changed(gzip, -8, 1).dropLast(4), 47, "incorrect data check"),
         ]
         for (data, bits, message) in cases {
             let error = #expect(throws: GzipError.self) { try data.gunzipped(wBits: bits) }

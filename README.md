@@ -17,7 +17,7 @@ Code that is written against the original builds against this package when its m
 What no declaration shows:
 
 - The compressed bytes are not zlib's, though zlib reads them. Levels 1 to 3 give one result, and so do 4 to 6 with the default, and 7 to 9.
-- A damaged stream can get another of zlib's messages than zlib gives it, or `buffer` for `data`, where the header of a block is what is damaged.
+- A damaged stream can get another of zlib's messages than zlib gives it. A stream that is both damaged and cut short can get `data` where zlib gives `buffer`, because the damage is named as soon as the bytes read prove it.
 - A raw or gzip stream that reaches back further than the window in `wBits` is read. zlib refuses some of these.
 
 ```swift
@@ -49,6 +49,13 @@ That works once this package and the rule.codes packages beneath it have version
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27.
 
 No rule.codes package depends on this one.
+
+## What differs from GzipSwift
+
+- behaviour `Data.gzipped(level:wBits:)`: the compressed bytes are not zlib's, and the ten levels give four results. RFC 1951 leaves the choice of bytes to the compressor, and zlib reads them all.
+- behaviour `GzipError.kind`: a stream that is damaged and cut short is `data` as soon as the bytes read prove the damage, where zlib can still answer `buffer`. More input could not repair it.
+- behaviour `GzipError.message`: a damaged stream can get another of zlib's messages than zlib gives it.
+- behaviour `Data.gunzipped(wBits:)`: a raw or gzip stream that reaches back further than the window in `wBits` is read, since neither format states a window. A block that states 31 or 32 distance codes is read too, since RFC 1951, 3.2.7 allows 1 to 32. zlib refuses the second always, and the first for some streams.
 
 ## License
 
