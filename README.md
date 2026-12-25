@@ -57,6 +57,13 @@ No rule.codes package depends on this one.
 - behaviour `GzipError.message`: a damaged stream can get another of zlib's messages than zlib gives it.
 - behaviour `Data.gunzipped(wBits:)`: a raw or gzip stream that reaches back further than the window in `wBits` is read, since neither format states a window. A block that states 31 or 32 distance codes is read too, since RFC 1951, 3.2.7 allows 1 to 32. zlib refuses the second always, and the first for some streams.
 
+`Tests/Same Input` gives this package and the original the same input from a seed (`rule codes fork input`). It knows these differences by their cause:
+
+- input `a damaged stream cut short`: the damage is named as soon as the bytes read prove it, where zlib still waits for more input and answers `buffer`.
+- input `a distance beyond the window`: a raw or gzip stream states no window, so one that reaches back further than `wBits` allows is read.
+- input `31 or 32 distance codes`: RFC 1951, 3.2.7 allows them.
+- input `another message`: both refuse with the same kind, and the words for the damage differ.
+
 ## License
 
 This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests in `Tests/GzipTests`, `CHANGELOG.md` and the code marked above as the original's are 1024jp's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
