@@ -1,8 +1,8 @@
 # 1024jp-GzipSwift
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [1024jp/GzipSwift](https://github.com/1024jp/GzipSwift) 7.0.0: its API over rule.codes' packages. Not affiliated with 1024jp.
 
-A fork of `1024jp/GzipSwift`. Not affiliated with `1024jp`.
+The original is the work of 1024jp, under the MIT licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-MIT`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of 1024jp's [GzipSwift](https://github.com/1024jp/GzipSwift) 7.0.0, over rule.codes.
 
@@ -66,6 +66,11 @@ No rule.codes package depends on this one.
 - input `31 or 32 distance codes`: RFC 1951, 3.2.7 allows them.
 - input `another message`: both refuse with the same kind, and the words for the damage differ.
 
+## Notice
+
+The names, the tests in `Tests/GzipTests`, `CHANGELOG.md` and the code marked above as the original's are 1024jp's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, the tests in `Tests/GzipTests`, `CHANGELOG.md` and the code marked above as the original's are 1024jp's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the original keeps its header.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the MIT licence (`LICENSE-MIT`).
